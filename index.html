@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hamper Holic">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f1d6d6">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Hamper Holic</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f8ece9,#1d1517);--card:light-dark(#fffaf8,#2a1f22);--ink:light-dark(#1c1617,#f6e9e6);--mute:light-dark(#7d6b6d,#b9a3a6);--rose:light-dark(#c98a92,#e2a8b0);--blush:light-dark(#f1d6d6,#4a3034);--gold:light-dark(#a8834c,#d6b47c);--line:light-dark(#ead6d3,#3d2d31);--bad:light-dark(#b3463f,#f08a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<style>
+header{background:var(--blush);padding:calc(14px + env(safe-area-inset-top)) 16px 18px;border-bottom:1px solid var(--gold)}
+.hd{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.hd h1{white-space:nowrap}
+.hd img{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--gold);object-fit:cover;flex:none}
+.hd h1{font-size:30px;letter-spacing:.02em}
+.hd .sc{font-family:'Great Vibes',cursive;color:var(--rose);font-size:24px;line-height:1}
+.hd select{order:3;flex:1 1 100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 12px;min-height:44px;font-size:16px}
+#bk{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+#bk svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.bkrow{display:block;width:100%;text-align:left;margin-top:10px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--card);min-height:48px}
+.bkrow b{display:block;font-weight:500}.bkrow span{font-size:13px;color:var(--mute)}
+#note{display:none;max-width:760px;margin:10px auto 0;padding:8px 12px;border-radius:10px;background:var(--card);color:var(--mute);font-size:14px}
+</style>
+<header>
+  <div class="hd">
+    <img src="logo.jpg" alt="Hamper Holic Creations logo">
+    <div><h1>Hamper Holic</h1><div class="sc">Creations</div></div>
+    <select id="period" aria-label="Period">
+      <option value="m0">This month</option><option value="m1">Last month</option><option value="y">This year</option><option value="all">All time</option>
+    </select>
+    <button id="bk" aria-label="Backup and restore"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg></button>
+  </div>
+  <div id="note"></div>
+</header>
+
+<style>
+section.v{display:none;padding-top:18px}section.v.on{display:block}
+.hero{background:var(--ink);color:var(--bg);border-radius:22px;padding:22px 20px;position:relative;overflow:hidden}
+.hero small{color:var(--blush);font-size:14px}
+.hero .big{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;line-height:1;margin:6px 0 14px}
+.hero .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid color-mix(in srgb,var(--gold) 60%,transparent);padding-top:12px}
+.hero .row b{display:block;font-size:18px;font-weight:600}.hero .row span{font-size:13px;color:var(--blush)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.card h2{font-size:24px;margin-bottom:10px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .t{height:12px;background:var(--blush);border-radius:6px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--rose);border-radius:6px}
+.bars .t i.g{background:var(--gold)}
+.mon{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:6px}
+.mon div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--mute)}
+.mon .p{display:flex;gap:3px;align-items:flex-end;height:120px;width:100%;justify-content:center}
+.mon .p i{width:40%;max-width:16px;background:var(--rose);border-radius:4px 4px 0 0}
+.mon .p i.e{background:var(--gold)}
+.key{font-size:13px;color:var(--mute);display:flex;gap:14px;margin-top:8px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--rose)}.key i.e{background:var(--gold)}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+.fine{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<main>
+<section class="v on" id="v-sum">
+  <div class="hero">
+    <small id="h-lbl">Net profit · this month</small>
+    <div class="big" id="h-net">AED 0</div>
+    <div class="row">
+      <div><b id="h-rev">0</b><span>Sales</span></div>
+      <div><b id="h-exp">0</b><span>Expenses</span></div>
+      <div><b id="h-ord">0</b><span>Hampers sold</span></div>
+    </div>
+  </div>
+  <div class="card"><h2>Last 6 months</h2><div class="mon" id="mon"></div><div class="key"><span><i></i>Sales</span><span><i class="e"></i>Expenses</span></div></div>
+  <div class="card"><h2>Where the money went</h2><div class="bars" id="cats"></div></div>
+  <div class="card"><h2>Best sellers</h2><div class="bars" id="best"></div>
+  <p class="fine">Net profit = sales minus every expense you record. Margins on the Hampers tab are estimates from each hamper's item costs.</p></div>
+</section>
+
+<style>
+.list{margin-top:4px}
+.it{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;width:100%;text-align:left}
+.it .m{flex:1}.it .m b{display:block;font-weight:500}.it .m span{font-size:13px;color:var(--mute)}
+.it .a{font-weight:600;white-space:nowrap;text-align:right}.it .a span{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:4px 2px}
+.tot h2{font-size:30px}.tot b{font-size:20px;color:var(--gold)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--blush);color:var(--ink);margin-left:6px}
+.pill.u{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+</style>
+<section class="v" id="v-ord"><div class="tot"><h2>Orders</h2><b id="t-ord"></b></div><div class="list" id="l-ord"></div></section>
+<section class="v" id="v-exp"><div class="tot"><h2>Expenses</h2><b id="t-exp"></b></div><div class="list" id="l-exp"></div></section>
+<section class="v" id="v-ham"><div class="tot"><h2>Hampers &amp; pricing</h2></div><div class="list" id="l-ham"></div></section>
+</main>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:none;border:0;padding:8px 0 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mute);min-height:56px}
+nav button.on{color:var(--ink);font-weight:600}nav button.on svg{stroke:var(--rose)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#fab{position:fixed;right:18px;bottom:calc(76px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;border:0;background:var(--rose);color:#fff;font-size:32px;line-height:1;box-shadow:0 6px 18px rgba(80,30,40,.25);z-index:6}
+</style>
+<button id="fab" aria-label="Add">+</button>
+<nav>
+  <button data-v="sum" class="on"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Summary</button>
+  <button data-v="ord"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 9h20M12 9v12M12 9c-2-4-6-5-6-2s6 2 6 2c2-4 6-5 6-2s-6 2-6 2"/></svg>Orders</button>
+  <button data-v="exp"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg>Expenses</button>
+  <button data-v="ham"><svg viewBox="0 0 24 24"><path d="M20 12l-8 9-8-9 4-7h8zM4 12h16M9 5l3 16 3-16"/></svg>Hampers</button>
+</nav>
+
+<style>
+#sheet{position:fixed;inset:0;background:rgba(20,10,12,.45);display:none;align-items:flex-end;justify-content:center;z-index:10}
+#sheet.on{display:flex}
+#sheet form{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#sheet h2{font-size:28px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+input,select,textarea{display:block;width:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;min-height:46px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 6.5em 44px;gap:8px;margin-top:8px;align-items:center}
+.irow input{margin:0}
+.x{background:none;border:0;color:var(--mute);font-size:22px;min-height:44px}
+.lnk{background:none;border:1px dashed var(--rose);color:var(--rose);border-radius:12px;padding:10px;width:100%;margin-top:10px;min-height:44px}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:14px;font-size:15px}
+.calc div{display:flex;justify-content:space-between;padding:3px 0}.calc b{font-weight:600}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btns button{flex:1;min-height:48px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-weight:500}
+.btns .pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btns .del{flex:none;padding:0 16px;color:var(--bad)}
+</style>
+<div id="sheet"><form id="frm" novalidate></form></div>
+
+<script>
+{
+const COLS=['sales','expenses','hampers'];
+const CATS=['Hamper items','Packaging & baskets','Flowers & décor','Delivery','Marketing','Equipment','Other'];
+const S={sales:[],expenses:[],hampers:[]};
+let db=null,view='sum',edit=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const aed=n=>'AED '+(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
+const sh=n=>Math.abs(n)>=10000?(n/1000).toFixed(1)+'k':Math.round(n).toLocaleString('en-US');
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const uid=()=>(self.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nice=s=>{if(!s)return'';const[y,m,d]=s.split('-');return +d+' '+MN[+m-1]+' '+y};
+const hCost=h=>(h.items||[]).reduce((a,i)=>a+num(i.c),0);
+const sTot=s=>num(s.price)*num(s.qty||1);
+
+function inPeriod(dt){
+  const p=$('period').value;if(p==='all')return true;if(!dt)return false;
+  const n=new Date(),[y,m]=dt.split('-').map(Number);
+  if(p==='y')return y===n.getFullYear();
+  const t=new Date(n.getFullYear(),n.getMonth()-(p==='m1'?1:0),1);
+  return y===t.getFullYear()&&m===t.getMonth()+1;
+}
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0);
+
+/* storage */
+const LS='hh-data-v1';
+function lsLoad(){try{Object.assign(S,JSON.parse(localStorage.getItem(LS))||{})}catch{}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(S))}catch{}}
+async function put(col,o){const a=S[col],i=a.findIndex(x=>x.id===o.id);i<0?a.push(o):a[i]=o;lsSave();render()}
+async function rm(col,id){S[col]=S[col].filter(x=>x.id!==id);lsSave();render()}
+
+/* backup */
+const F=$('frm');
+function dl(name,text,type){const b=new Blob([text],{type}),f=new File([b],name,{type});
+  if(navigator.canShare?.({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+const csvq=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const csv=rows=>rows.map(r=>r.map(csvq).join(',')).join('\n');
+function backupSheet(){
+  edit={col:'backup'};
+  const n=S.sales.length+S.expenses.length+S.hampers.length;
+  F.innerHTML=`<h2>Backup &amp; restore</h2>
+  <p class="fine" style="margin-top:0">Your records are saved on this phone (${n} entries). Save a backup to Files or WhatsApp every week or so, so nothing is lost if the phone is changed or reset.</p>
+  <button type="button" class="bkrow" id="b-json"><b>Save full backup</b><span>One file with everything, to restore later</span></button>
+  <button type="button" class="bkrow" id="b-csv"><b>Export orders &amp; expenses (Excel)</b><span>CSV file that opens in Excel or Numbers</span></button>
+  <label class="bkrow" style="color:inherit;font-size:16px"><b>Restore from a backup</b><span>Replaces what is on this phone</span><input type="file" id="b-in" accept=".json,application/json" style="display:none"></label>
+  <div class="btns"><button type="button" id="bcan">Close</button></div>`;
+  $('sheet').classList.add('on');
+}
+F.addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  if(id==='b-json')dl('hamper-holic-backup-'+today()+'.json',JSON.stringify({app:'hamper-holic',v:1,saved:today(),...S},null,1),'application/json');
+  if(id==='b-csv'){const r=[['Type','Date','Item','Category / customer','Qty','Amount AED','Paid','Notes']];
+    [...S.sales].sort(byDate).forEach(s=>r.push(['Order',s.date,s.hname,s.customer,s.qty,sTot(s),s.paid===false?'No':'Yes',s.notes]));
+    [...S.expenses].sort(byDate).forEach(x=>r.push(['Expense',x.date,x.desc,x.cat,'',-num(x.amount),'',x.shop]));
+    dl('hamper-holic-'+today()+'.csv','\ufeff'+csv(r),'text/csv')}
+});
+F.addEventListener('change',async e=>{
+  if(e.target.id!=='b-in')return;const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(!Array.isArray(d.sales)||!Array.isArray(d.expenses)||!Array.isArray(d.hampers))throw 0;
+    COLS.forEach(c=>S[c]=d[c].filter(x=>x&&typeof x==='object'&&x.id));lsSave();render();close();note('Backup restored.');setTimeout(()=>note(''),4000)}
+  catch{note('That file is not a Hamper Holic backup.')}
+});
+function note(t){const n=$('note');n.textContent=t||'';n.style.display=t?'block':'none'}
+
+/* render */
+function bars(el,rows,cls){
+  const mx=Math.max(1,...rows.map(r=>r.v));
+  el.innerHTML=rows.length?rows.map(r=>`<div class="r"><span>${esc(r.k)}</span><div class="t"><i class="${cls||''}" style="width:${(r.v/mx*100).toFixed(1)}%"></i></div><span>${esc(r.l)}</span></div>`).join(''):'<div class="empty">Nothing recorded for this period yet.</div>';
+}
+function render(){
+  const sales=S.sales.filter(s=>inPeriod(s.date)),exps=S.expenses.filter(e=>inPeriod(e.date));
+  const rev=sales.reduce((a,s)=>a+sTot(s),0),ex=exps.reduce((a,e)=>a+num(e.amount),0),q=sales.reduce((a,s)=>a+num(s.qty||1),0);
+  $('h-lbl').textContent='Net profit · '+$('period').selectedOptions[0].text.toLowerCase();
+  $('h-net').textContent=aed(rev-ex);$('h-net').style.color=rev-ex<0?'var(--bad)':'';
+  $('h-rev').textContent=sh(rev);$('h-exp').textContent=sh(ex);$('h-ord').textContent=q;
+  // 6 months
+  const n=new Date(),ms=[];
+  for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    ms.push({k,l:MN[d.getMonth()],r:S.sales.filter(s=>(s.date||'').startsWith(k)).reduce((a,s)=>a+sTot(s),0),e:S.expenses.filter(e=>(e.date||'').startsWith(k)).reduce((a,e)=>a+num(e.amount),0)})}
+  const mm=Math.max(1,...ms.map(m=>Math.max(m.r,m.e)));
+  $('mon').innerHTML=ms.map(m=>`<div><div class="p"><i style="height:${m.r/mm*100}%" title="Sales ${aed(m.r)}"></i><i class="e" style="height:${m.e/mm*100}%" title="Expenses ${aed(m.e)}"></i></div>${m.l}</div>`).join('');
+  // categories
+  const c={};exps.forEach(e=>c[e.cat||'Other']=(c[e.cat||'Other']||0)+num(e.amount));
+  bars($('cats'),Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({k,v,l:sh(v)})),'g');
+  // best sellers
+  const b={};sales.forEach(s=>{const k=s.hname||'Custom';b[k]=b[k]||{v:0,r:0};b[k].v+=num(s.qty||1);b[k].r+=sTot(s)});
+  bars($('best'),Object.entries(b).sort((a,b)=>b[1].v-a[1].v).slice(0,6).map(([k,o])=>({k,v:o.v,l:o.v+' · '+sh(o.r)})));
+  // orders
+  const so=[...sales].sort(byDate);
+  $('t-ord').textContent=aed(rev);
+  $('l-ord').innerHTML=so.length?so.map(s=>`<button class="it" data-c="sales" data-id="${esc(s.id)}"><div class="m"><b>${esc(s.hname||'Custom hamper')}${num(s.qty)>1?' × '+esc(s.qty):''}${s.paid===false?'<span class="pill u">Unpaid</span>':''}</b><span>${esc(nice(s.date))}${s.customer?' · '+esc(s.customer):''}</span></div><div class="a">${aed(sTot(s))}</div></button>`).join(''):'<div class="empty">No orders in this period. Tap + to add one.</div>';
+  const se=[...exps].sort(byDate);
+  $('t-exp').textContent=aed(ex);
+  $('l-exp').innerHTML=se.length?se.map(e=>`<button class="it" data-c="expenses" data-id="${esc(e.id)}"><div class="m"><b>${esc(e.desc||e.cat)}</b><span>${esc(nice(e.date))} · ${esc(e.cat)}</span></div><div class="a">${aed(num(e.amount))}</div></button>`).join(''):'<div class="empty">No expenses in this period. Tap + to add one.</div>';
+  const hs=[...S.hampers].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  $('l-ham').innerHTML=hs.length?hs.map(h=>{const co=hCost(h),p=num(h.price),mg=p?((p-co)/p*100):0;
+    return `<button class="it" data-c="hampers" data-id="${esc(h.id)}"><div class="m"><b>${esc(h.name)}</b><span>Cost ${aed(co)} · ${(h.items||[]).length} items</span></div><div class="a">${aed(p)}<span style="color:${mg<0?'var(--bad)':'var(--gold)'}">${p?Math.round(mg)+'% margin':'no price'}</span></div></button>`}).join(''):'<div class="empty">Add your hampers here with what goes in each one and its price. Orders can then pick a hamper in one tap.</div>';
+}
+
+/* forms */
+function open(col,id){
+  const o=id?S[col].find(x=>x.id===id):null;edit={col,o};
+  let h='';
+  if(col==='sales'){
+    const hs=[...S.hampers].sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+    h=`<h2>${o?'Edit':'New'} order</h2>
+    <label>Hamper<select id="f-h"><option value="">Custom hamper</option>${hs.map(x=>`<option value="${esc(x.id)}" ${o?.hid===x.id?'selected':''}>${esc(x.name)} · ${aed(num(x.price))}</option>`).join('')}</select></label>
+    <label id="l-hn">Description<input id="f-hn" value="${esc(o?.hid?'':o?.hname||'')}" placeholder="e.g. Birthday hamper"></label>
+    <div class="two"><label>Price each (AED)<input id="f-p" inputmode="decimal" value="${esc(o?.price??'')}"></label><label>Quantity<input id="f-q" inputmode="numeric" value="${esc(o?.qty??1)}"></label></div>
+    <div class="two"><label>Date<input id="f-d" type="date" value="${esc(o?.date||today())}"></label><label>Payment<select id="f-pd"><option value="1">Paid</option><option value="0" ${o?.paid===false?'selected':''}>Unpaid</option></select></label></div>
+    <label>Customer<input id="f-c" value="${esc(o?.customer||'')}" placeholder="Name or phone"></label>
+    <label>Notes<input id="f-n" value="${esc(o?.notes||'')}"></label>`;
+  }else if(col==='expenses'){
+    h=`<h2>${o?'Edit':'New'} expense</h2>
+    <label>Amount (AED)<input id="f-a" inputmode="decimal" value="${esc(o?.amount??'')}"></label>
+    <label>Category<select id="f-cat">${CATS.map(c=>`<option ${o?.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+    <label>What was it?<input id="f-ds" value="${esc(o?.desc||'')}" placeholder="e.g. Ribbons and tissue paper"></label>
+    <div class="two"><label>Date<input id="f-d" type="date" value="${esc(o?.date||today())}"></label><label>Shop / supplier<input id="f-sp" value="${esc(o?.shop||'')}"></label></div>`;
+  }else{
+    h=`<h2>${o?'Edit':'New'} hamper</h2>
+    <label>Hamper name<input id="f-nm" value="${esc(o?.name||'')}" placeholder="e.g. Chocolate lovers"></label>
+    <label>What goes inside, and what each costs you</label><div id="rows"></div>
+    <button type="button" class="lnk" id="addr">+ Add item</button>
+    <div class="two"><label>Selling price (AED)<input id="f-p" inputmode="decimal" value="${esc(o?.price??'')}"></label><label>Target margin %<input id="f-t" inputmode="numeric" value="${esc(o?.target??50)}"></label></div>
+    <div class="calc" id="calc"></div>`;
+  }
+  h+=`<div class="btns">${o?'<button type="button" class="del" id="bdel">Delete</button>':''}<button type="button" id="bcan">Cancel</button><button class="pri">Save</button></div>`;
+  F.innerHTML=h;$('sheet').classList.add('on');
+  if(col==='hampers'){(o?.items?.length?o.items:[{n:'Basket / box',c:''},{n:'',c:''}]).forEach(addRow);calc()}
+  if(col==='sales')syncH(!o);
+  F.querySelector('input')?.focus({preventScroll:true});
+}
+function addRow(it){const d=document.createElement('div');d.className='irow';
+  d.innerHTML=`<input class="in" placeholder="Item" aria-label="Item"><input class="ic" inputmode="decimal" placeholder="Cost" aria-label="Cost"><button type="button" class="x" aria-label="Remove item">×</button>`;
+  d.querySelector('.in').value=it?.n||'';d.querySelector('.ic').value=it?.c??'';$('rows').append(d)}
+function items(){return [...document.querySelectorAll('#rows .irow')].map(r=>({n:r.querySelector('.in').value.trim(),c:num(r.querySelector('.ic').value)})).filter(i=>i.n||i.c)}
+function calc(){const co=items().reduce((a,i)=>a+i.c,0),p=num($('f-p').value),t=Math.min(95,num($('f-t').value)),pr=p-co;
+  $('calc').innerHTML=`<div><span>Your cost</span><b>${aed(co)}</b></div><div><span>Profit per hamper</span><b style="color:${pr<0?'var(--bad)':'var(--gold)'}">${aed(pr)}${p?' ('+Math.round(pr/p*100)+'%)':''}</b></div><div><span>Price for ${t}% margin</span><b>${aed(co/(1-t/100))}</b></div>`}
+function syncH(fill){const h=S.hampers.find(x=>x.id===$('f-h').value);$('l-hn').style.display=h?'none':'';if(h&&fill)$('f-p').value=h.price??''}
+F.addEventListener('input',e=>{if(edit?.col==='hampers')calc()});
+F.addEventListener('change',e=>{if(e.target.id==='f-h')syncH(true)});
+F.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.id==='addr'){addRow();calc();$('rows').lastChild.querySelector('input').focus()}
+  else if(t.classList.contains('x')){t.parentElement.remove();calc()}
+  else if(t.id==='bcan')close();
+  else if(t.id==='bdel'){if(t.dataset.sure){rm(edit.col,edit.o.id).catch(err);close()}else{t.dataset.sure=1;t.textContent='Tap again to delete'}}
+});
+function err(){note('That change could not be saved. Check your connection and try again.')}
+function close(){$('sheet').classList.remove('on');F.innerHTML='';edit=null}
+$('sheet').addEventListener('click',e=>{if(e.target.id==='sheet')close()});
+F.addEventListener('submit',e=>{
+  e.preventDefault();const{col,o}=edit,base={id:o?.id||uid(),ts:o?.ts||Date.now()};let rec;
+  if(col==='sales'){const h=S.hampers.find(x=>x.id===$('f-h').value);
+    rec={...base,date:$('f-d').value||today(),hid:h?.id||'',hname:h?h.name:$('f-hn').value.trim()||'Custom hamper',price:num($('f-p').value),qty:Math.max(1,num($('f-q').value)),cost:h?hCost(h):0,customer:$('f-c').value.trim(),notes:$('f-n').value.trim(),paid:$('f-pd').value==='1'};
+    if(!rec.price){$('f-p').focus();return}}
+  else if(col==='expenses'){rec={...base,date:$('f-d').value||today(),amount:num($('f-a').value),cat:$('f-cat').value,desc:$('f-ds').value.trim(),shop:$('f-sp').value.trim()};if(!rec.amount){$('f-a').focus();return}}
+  else{rec={...base,name:$('f-nm').value.trim(),items:items(),price:num($('f-p').value),target:num($('f-t').value)};if(!rec.name){$('f-nm').focus();return}}
+  put(col,rec).catch(err);close();
+});
+
+/* nav */
+const FOR={sum:'sales',ord:'sales',exp:'expenses',ham:'hampers'};
+function go(v){view=v;document.querySelectorAll('section.v').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('fab').setAttribute('aria-label',{sum:'Add order',ord:'Add order',exp:'Add expense',ham:'Add hamper'}[v]);
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+$('fab').addEventListener('click',()=>open(FOR[view]));
+document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)open(b.dataset.c,b.dataset.id)});
+$('period').addEventListener('change',render);
+const hv=location.hash.slice(1);if(FOR[hv])go(hv);
+
+/* boot */
+$('bk').addEventListener('click',backupSheet);
+lsLoad();render();
+try{navigator.storage?.persist?.()}catch{}
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!standalone&&/iPhone|iPad/.test(navigator.userAgent))note('To install: tap Share, then “Add to Home Screen”. Records added in the installed app stay there.');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body></html>
